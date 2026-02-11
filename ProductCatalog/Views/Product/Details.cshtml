@@ -1,0 +1,20 @@
+@model Product
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+
+<div class="card">
+    <div class="card-header">
+        <img class="card-img-top" src=@Model.ImageUrl alt="Product">
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Product: @Model.Id -  @Model.ProductName </h5>
+        <p class="card-text"> @Model.Description</p>
+        <p> Price: @Model.ProductPrice</p>
+        <p> Category: @Model.Category.CategoryName</p>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@model ProductWithListOfCategoryViewModel
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 class="text-center bg-warning">Edit Product </h1>
+
+<div class="border border-2 rounded rounded-2 p-4 ">
+    <form asp-action="SaveEdit">
+         <div>
+            <input type="hidden" asp-for="Id" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="ProductName"></label>
+            <input asp-for="ProductName" class="form-control" />
+
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ProductPrice"></label>
+            <input asp-for="ProductPrice" class="form-control" />
+
+        </div>
+        <div class="mb-3">
+            <label asp-for="ImageUrl"></label>
+            <input asp-for="ImageUrl" class="form-control" />
+
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description"></label>
+            <input asp-for="Description" class="form-control" />
+
+        </div>
+        <div class="mb-3">
+            <label asp-for="CategoryId">Category Name</label>
+            <select asp-for="CategoryId" class="form-control">
+                <option value="">-- Select Category --</option>
+                @foreach (var item in Model.Categories)
+                {
+                    <option value="@item.Id">@item.CategoryName</option>
+                }
+            </select>
+        </div>
+        <div class="mb-3">
+            <input type="submit" value-"update" class="btn btn-success" />
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
+

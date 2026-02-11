@@ -1,0 +1,26 @@
+@model Category
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1 class="text-center bg-warning">Edit Category </h1>
+
+<div class="border border-2 rounded rounded-2 p-4 ">
+    <form asp-action="SaveEdit">
+         <div>
+            <input type="hidden" asp-for="Id" />
+        </div>
+        <div class="mb-3">
+            <label asp-for="CategoryName"></label>
+            <input asp-for="CategoryName" class="form-control" />
+
+        </div>
+
+        <div class="mb-3">
+            <input type="submit" value-"update" class="btn btn-success" />
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </form>
+</div>
+
+

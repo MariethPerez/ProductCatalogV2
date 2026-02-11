@@ -1,0 +1,15 @@
+@model Product 
+<div class="card">
+  <div class="card-header">
+    <img class="card-img-top" src=@Model.ImageUrl  alt="Product">
+  </div>
+  <div class="card-body">
+    <h5 class="card-title">Product: @Model.Id -  @Model.ProductName </h5>
+    <p class="card-text"> @Model.Description</p>
+    <p> Price: @Model.ProductPrice</p>
+    <a href="@Url.Action("AllProducts", "Product")" class="btn btn-info">
+        Back to All Products
+    </a>
+  </div>
+</div>
+                        
